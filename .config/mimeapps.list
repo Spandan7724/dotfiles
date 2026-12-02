@@ -1,7 +1,7 @@
 [Default Applications]
-x-scheme-handler/http=zen.desktop
-x-scheme-handler/https=zen.desktop
-text/html=zen.desktop
+x-scheme-handler/http=userapp-Zen-QJ3TX3.desktop
+x-scheme-handler/https=userapp-Zen-QJ3TX3.desktop
+text/html=userapp-Zen-QJ3TX3.desktop
 x-scheme-handler/about=zen.desktop
 x-scheme-handler/unknown=zen.desktop
 x-scheme-handler/claude-cli=claude-code-url-handler.desktop
@@ -18,7 +18,24 @@ application/msword=libreoffice-writer.desktop
 application/vnd.oasis.opendocument.text=libreoffice-writer.desktop
 application/rtf=libreoffice-writer.desktop
 text/rtf=libreoffice-writer.desktop
+x-scheme-handler/chrome=userapp-Zen-QJ3TX3.desktop
+application/x-extension-htm=userapp-Zen-QJ3TX3.desktop
+application/x-extension-html=userapp-Zen-QJ3TX3.desktop
+application/x-extension-shtml=userapp-Zen-QJ3TX3.desktop
+application/xhtml+xml=userapp-Zen-QJ3TX3.desktop
+application/x-extension-xhtml=userapp-Zen-QJ3TX3.desktop
+application/x-extension-xht=userapp-Zen-QJ3TX3.desktop
 
 [Added Associations]
 text/x-tex=dev.zed.Zed.desktop;
 application/vnd.openxmlformats-officedocument.wordprocessingml.document=libreoffice-writer.desktop;
+x-scheme-handler/http=userapp-Zen-QJ3TX3.desktop;
+x-scheme-handler/https=userapp-Zen-QJ3TX3.desktop;
+x-scheme-handler/chrome=userapp-Zen-QJ3TX3.desktop;
+text/html=userapp-Zen-QJ3TX3.desktop;
+application/x-extension-htm=userapp-Zen-QJ3TX3.desktop;
+application/x-extension-html=userapp-Zen-QJ3TX3.desktop;
+application/x-extension-shtml=userapp-Zen-QJ3TX3.desktop;
+application/xhtml+xml=userapp-Zen-QJ3TX3.desktop;
+application/x-extension-xhtml=userapp-Zen-QJ3TX3.desktop;
+application/x-extension-xht=userapp-Zen-QJ3TX3.desktop;
