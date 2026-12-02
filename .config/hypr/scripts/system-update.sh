@@ -36,7 +36,7 @@ confirm() {
     [[ -z "$reply" || "$reply" =~ ^[Yy] ]]
 }
 
-trap 'printf "\n\033[0;31mThe update stopped with an error. Review the output above (also in %s) and run it again.\033[0m\n" "$LOG"' ERR
+trap 'printf "\n\033[0;31mThe update stopped with an error. Review the output above (also in %s) and run it again.\033[0m\n" "$LOG"; exit 1' ERR
 
 # ---- Before ------------------------------------------------------------------
 
@@ -50,8 +50,8 @@ fi
 step "Checking for updates"
 repo_updates="$(checkupdates 2>/dev/null || true)"
 aur_updates="$(yay -Qua 2>/dev/null || true)"
-repo_count="$(grep -c . <<<"$repo_updates")"
-aur_count="$(grep -c . <<<"$aur_updates")"
+repo_count="$(grep -c . <<<"$repo_updates" || true)"
+aur_count="$(grep -c . <<<"$aur_updates" || true)"
 note "$repo_count repository and $aur_count AUR updates"
 if ((repo_count + aur_count == 0)); then
     note "Nothing to update."
