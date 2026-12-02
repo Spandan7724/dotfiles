@@ -296,6 +296,57 @@ window#waybar {
     color: @muted;
 }
 
+/* Background-apps drawer (group/tray-drawer). While open, a soft pill sits
+   behind its icons so they read as one group, and every icon (font glyph or
+   app icon) gets the same 26px slot so the spacing is even. */
+#tray-drawer {
+    margin: 3px 1px;
+    border-radius: 8px;
+    transition: background-color 160ms ease;
+}
+
+#tray-drawer.expanded {
+    background: alpha(@foreground, 0.05);
+}
+
+#tray-drawer #custom-tray {
+    margin: 0;
+}
+
+#tray-drawer #network,
+#tray-drawer #bluetooth,
+#tray-drawer #custom-emacs,
+#tray-drawer #custom-music {
+    min-width: 26px;
+    padding: 0;
+    margin: 0;
+    border-radius: 7px;
+}
+
+#tray-drawer #tray {
+    padding: 0;
+    margin: 0;
+}
+
+/* 15px icon + 2 x 5.5px padding = the same 26px slot as the glyphs. */
+#tray-drawer #tray > widget {
+    border-radius: 7px;
+    transition: background-color 140ms ease;
+}
+
+#tray-drawer #tray > widget > image {
+    padding: 0 5.5px;
+}
+
+#tray-drawer #tray > widget:hover,
+#tray-drawer #custom-emacs:hover {
+    background: alpha(@foreground, 0.12);
+}
+
+#tray > .needs-attention {
+    background: alpha(@critical, 0.18);
+}
+
 tooltip {
     border: 1px solid alpha(@foreground, 0.15);
     border-radius: 10px;

@@ -24,7 +24,7 @@
         "group/recording",
         "privacy",
         "custom/dgpu",
-        "group/tray",
+        "group/tray-drawer",
         "group/audio",
         "custom/display",
         "battery",
@@ -395,7 +395,7 @@
         }
     },
 
-    "group/tray": {
+    "group/tray-drawer": {
         "orientation": "inherit",
         "drawer": {
             "transition-duration": 220,
@@ -430,9 +430,11 @@
         "on-click": "~/.config/waybar/scripts/music-tray.sh toggle"
     },
 
+    // Spacing is 0; style.css pads each icon to the same slot width as the
+    // Wi-Fi, Bluetooth, Emacs and music icons beside it.
     "tray": {
-        "icon-size": 16,
-        "spacing": 7,
+        "icon-size": 15,
+        "spacing": 0,
         "show-passive-items": true
     },
 
