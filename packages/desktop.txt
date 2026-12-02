@@ -11,6 +11,7 @@ hyprmod
 xdg-desktop-portal-hyprland
 xdg-desktop-portal-gtk
 xorg-xwayland
+xorg-xprop
 dunst
 networkmanager
 network-manager-applet

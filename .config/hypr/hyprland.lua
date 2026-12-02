@@ -38,6 +38,10 @@ hl.on("hyprland.start", function()
     -- Night light daemon. hyprsunset.conf keeps the screen untouched until
     -- waybar/scripts/nightlight.sh turns it on.
     hl.exec_cmd("sh -c 'command -v hyprsunset >/dev/null && exec hyprsunset'")
+    -- X11 apps draw at native resolution (xwayland.force_zero_scaling below),
+    -- so tell them the screen is 2x: Xft.dpi 192 = 2 x 96. Steam, Chromium
+    -- and GTK/Qt X11 apps scale their UI from this.
+    hl.exec_cmd("xprop -root -f RESOURCE_MANAGER 8s -set RESOURCE_MANAGER 'Xft.dpi:\t192\n'")
 end)
 
 ---- ENVIRONMENT VARIABLES ----
@@ -75,6 +79,12 @@ end
 hl.env("XCURSOR_SIZE", "14")
 hl.env("QT_QPA_PLATFORM", "wayland")
 hl.env("MOZ_ENABLE_WAYLAND", "1")
+
+-- XWayland apps (Steam, games) render at the panel's native resolution instead
+-- of being drawn at 1x and stretched by the 2x monitor scale, which blurs them
+-- and makes games see a 1600x1000 screen. X11 apps then scale their own UI
+-- from the Xft.dpi value set in AUTOSTART.
+hl.config({ xwayland = { force_zero_scaling = true } })
 
 ---- INPUT ----
 
