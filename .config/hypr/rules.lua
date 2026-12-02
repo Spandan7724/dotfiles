@@ -29,21 +29,17 @@ hl.layer_rule({
     ignore_alpha = 0.5,
 })
 
--- Opacity rules: 90% for all windows except fullscreen
+-- Opacity: only terminals are translucent (90%); every other window stays
+-- opaque. The dotfiles-* classes are kitty windows the dotfiles open.
+-- Keep in sync with terminal_classes in keybinds.lua.
 hl.window_rule({
-    match = { class = ".*" },
+    name = "translucent-terminals",
+    match = { class = "^(kitty|dropdown-terminal|dotfiles-.*|Alacritty|foot|com\\.mitchellh\\.ghostty|org\\.wezfurlong\\.wezterm)$" },
     opacity = "0.9 override",
 })
 
 hl.window_rule({
     match = { class = ".*", fullscreen = true },
-    opacity = "1.0 override",
-})
-
--- Browsers stay opaque (keep in sync with browser_classes in keybinds.lua)
-hl.window_rule({
-    name = "opaque-browsers",
-    match = { class = "^(zen|zen-browser|firefox|librewolf|Brave-browser|brave-browser|chromium|Chromium|google-chrome|Google-chrome|vivaldi-stable)$" },
     opacity = "1.0 override",
 })
 

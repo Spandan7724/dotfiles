@@ -87,14 +87,25 @@ bind(mainMod .. " + backslash", hl.dsp.layout("togglesplit"), "Toggle dwindle sp
 bind(mainMod .. " + SHIFT + backslash", hl.dsp.layout("swapsplit"), "Swap the two halves of the current split")
 bind(mainMod .. " + SHIFT + minus", hl.dsp.layout("splitratio -0.05"), "Shrink current split", { repeating = true })
 bind(mainMod .. " + SHIFT + equal", hl.dsp.layout("splitratio +0.05"), "Grow current split", { repeating = true })
-local default_opacity = 0.9 -- keep in sync with the opacity rule in rules.lua
-local opacity_opaque = {}
--- Classes that are opaque by default (the opaque-browsers rule in rules.lua).
-local browser_classes = {
-    ["zen"] = true, ["zen-browser"] = true, ["firefox"] = true, ["librewolf"] = true,
-    ["Brave-browser"] = true, ["brave-browser"] = true, ["chromium"] = true, ["Chromium"] = true,
-    ["google-chrome"] = true, ["Google-chrome"] = true, ["vivaldi-stable"] = true,
+-- Terminal windows. Also used by the universal clipboard binds below.
+local terminal_classes = {
+    ["kitty"] = true,
+    ["dropdown-terminal"] = true,
+    ["dotfiles-ncspot"] = true,
+    ["dotfiles-btop"] = true,
+    ["Alacritty"] = true,
+    ["foot"] = true,
+    ["com.mitchellh.ghostty"] = true,
+    ["org.wezfurlong.wezterm"] = true,
 }
+
+local default_opacity = 0.9 -- keep in sync with the translucent-terminals rule in rules.lua
+local opacity_opaque = {}
+-- Only terminals start translucent (the translucent-terminals rule in rules.lua);
+-- the dotfiles-* classes are kitty windows.
+local function translucent_by_default(class)
+    return terminal_classes[class] or (class ~= nil and class:match("^dotfiles%-") ~= nil)
+end
 
 section("Windows")
 bind(mainMod .. " + O", launch(scripts .. "/window-pop.sh"), "Pop window out (float and pin)")
@@ -106,7 +117,7 @@ bind(mainMod .. " + SHIFT + O", function()
 
     local is_opaque = opacity_opaque[window.address]
     if is_opaque == nil then
-        is_opaque = browser_classes[window.class] or false
+        is_opaque = not translucent_by_default(window.class)
     end
     local opaque = not is_opaque
     opacity_opaque[window.address] = opaque
@@ -321,16 +332,6 @@ bind(mainMod .. " + CTRL + mouse_up", zoom(0.2), "Zoom compositor in", { repeati
 -- Ctrl+Insert/Shift+Insert so Ctrl+C keeps meaning interrupt. Key down and up
 -- are sent separately because send_shortcut can leave synthetic keys stuck:
 -- https://github.com/hyprwm/Hyprland/discussions/14099
-local terminal_classes = {
-    ["kitty"] = true,
-    ["dropdown-terminal"] = true,
-    ["dotfiles-ncspot"] = true,
-    ["dotfiles-btop"] = true,
-    ["Alacritty"] = true,
-    ["foot"] = true,
-    ["com.mitchellh.ghostty"] = true,
-    ["org.wezfurlong.wezterm"] = true,
-}
 
 local function send_shortcut_once(mods, key)
     hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "down" }))

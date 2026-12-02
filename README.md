@@ -345,7 +345,7 @@ The theme implementation follows each application's native format:
 | `Super + P` | Toggle pseudotile |
 | `Super + Shift + P` | Pin a floating window |
 | `Super + O` | Pop a window out (float, center, and pin); press again to tile it |
-| `Super + Shift + O` | Cycle active-window opacity |
+| `Super + Shift + O` | Toggle active-window opacity (only terminals start translucent) |
 | `Super + J` / `Super + \` | Toggle the split direction |
 | `Super + Arrow` | Focus in a direction |
 | `Super + Shift + Arrow` | Move in a direction |
