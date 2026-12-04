@@ -21,6 +21,5 @@ blue = "#7fbbb3"
 magenta = "#d699b6"
 
 [apps]
-nvchad = "everforest"
 helix = "everforest_dark"
 btop = "everforest-dark-medium"

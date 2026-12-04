@@ -1005,22 +1005,22 @@ install_workspace_overview() {
     fi
 }
 
-setup_nvchad() {
+setup_lazyvim() {
     local nvim_dir="$CONFIG_DIR/nvim"
 
-    # The repository ships its own NvChad configuration; the starter clone is
+    # The repository ships its own LazyVim configuration; the starter clone is
     # only a fallback for a checkout without one.
     if [[ -e "$nvim_dir" || -L "$nvim_dir" ]]; then
-        info "Neovim (NvChad) configuration is in place: $nvim_dir"
+        info "Neovim (LazyVim) configuration is in place: $nvim_dir"
         return
     fi
 
-    info "Installing the official NvChad starter configuration..."
-    if git clone --depth 1 https://github.com/NvChad/starter "$nvim_dir"; then
+    info "Installing the official LazyVim starter configuration..."
+    if git clone --depth 1 https://github.com/LazyVim/starter "$nvim_dir"; then
         rm -rf -- "$nvim_dir/.git"
-        success "NvChad starter installed."
+        success "LazyVim starter installed."
     else
-        warning "NvChad starter could not be cloned."
+        warning "LazyVim starter could not be cloned."
         ((INSTALL_FAILURES += 1))
     fi
 }
@@ -1250,7 +1250,7 @@ print_summary() {
     fi
 
     printf '\nNext steps:\n'
-    printf '  1. Start nvim, wait for plugins, then run :MasonInstallAll and :TSInstallAll.\n'
+    printf '  1. Start nvim, wait for plugins to install, then run :LazyHealth.\n'
     printf '  2. Reboot. At the SDDM login screen choose the "Hyprland (uwsm-managed)" session;\n'
     printf '     SDDM remembers it afterwards. Display detection finishes on first launch.\n'
 
@@ -1287,7 +1287,7 @@ main() {
         "Setting up reboot-to-Windows:configure_windows_reboot"
         "Snapshots, OOM, DNS and boot theme:configure_system_extras"
         "Setting up development tools:setup_development_tools"
-        "Installing NvChad:setup_nvchad"
+        "Installing LazyVim:setup_lazyvim"
         "Installing Doom Emacs:setup_doom_emacs"
         "Verifying the installation:verify_install"
     )

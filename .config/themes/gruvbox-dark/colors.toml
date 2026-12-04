@@ -23,7 +23,6 @@ blue = "#7daea3"
 magenta = "#d3869b"
 
 [apps]
-nvchad = "gruvbox"
 doom = "doom-gruvbox"
 helix = "gruvbox_dark_hard"
 btop = "gruvbox_material_dark"

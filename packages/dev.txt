@@ -1,9 +1,10 @@
-# Editors and NvChad prerequisites
+# Editors and LazyVim prerequisites
 zed
 helix
 emacs-wayland
 neovim
 ripgrep
+lazygit
 tree-sitter-cli
 
 # Python

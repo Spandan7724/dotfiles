@@ -47,7 +47,7 @@ success = "#93ad8a"
 helix = "ashen"
 btop = "keep"
 
-# Editor syntax (Doom, NvChad; Helix uses its built-in ashen). The palette
+# Editor syntax (Doom; Helix uses its built-in ashen). The palette
 # above is greyscale, so code takes its colours from ashen, the theme Omarchy
 # pairs with Solitude for Neovim.
 [syntax]

@@ -16,7 +16,7 @@ wallpaper-derived colors.
 - Terminal: Kitty
 - File manager: Thunar
 - Graphical editor: Zed
-- Terminal editors: Helix and Neovim with NvChad
+- Terminal editors: Helix and Neovim with LazyVim
 - Emacs: Doom Emacs
 - Login screen: SDDM with the SilentSDDM theme, in the desktop theme's colours
 - Boot splash: Plymouth, in the desktop theme's colours
@@ -114,7 +114,7 @@ Packages are organized under `packages/`:
 
 - `base.txt`: installation and command-line foundations
 - `desktop.txt`: Hyprland and desktop applications
-- `dev.txt`: editors and NvChad prerequisites
+- `dev.txt`: editors and LazyVim prerequisites
 - `optional.txt`: explicitly chosen optional software
 
 The development group includes Python with `pip` and `uv`, Rust through
@@ -140,17 +140,24 @@ chsh -s /usr/bin/zsh
 
 Both shells use the same active Starship theme.
 
-## NvChad
+## LazyVim
 
-The repository ships the NvChad configuration in `.config/nvim`; the official
-`NvChad/starter` is only cloned when that directory is missing. After
+The repository ships a LazyVim configuration in `.config/nvim`; the official
+`LazyVim/starter` is only cloned when that directory is missing. After
 installation:
 
 1. Start `nvim` and wait for plugins to finish installing.
-2. Run `:MasonInstallAll`.
-3. Run `:TSInstallAll`.
+2. Run `:LazyHealth` to check that everything is working.
 
-The file explorer shows Git-ignored files by default.
+Customisations on top of the starter live in `lua/plugins/`:
+
+- `colorschemes.lua` adds a set of mostly dark colorschemes. They load lazily;
+  browse them with live preview using `<leader>uC`.
+- `dashboard.lua` sets the start-screen header art.
+
+`lua/config/lazy.lua` disables luarocks support (`rocks.enabled = false`),
+since no installed plugin needs it. Optional extras, such as the AI
+integrations, are enabled from `:LazyExtras`.
 
 ## Doom Emacs
 
@@ -233,7 +240,7 @@ through a sudoers rule limited to its `set` and `clear` arguments.
 Switching profiles coordinates Kitty, Waybar, Rofi, Dunst, Hyprlock, Wlogout,
 GTK 3/4, Starship, the system light/dark preference, the Papirus icon variant,
 and the wallpaper. Named profiles also theme Thunar, the Quickshell panels,
-Hyprland window borders, Neovim (NvChad), Doom Emacs, Helix, and btop; the
+Hyprland window borders, Doom Emacs, Helix, and btop; the
 wallpaper profiles leave those on their defaults. GTK uses its supported theme and
 color-preference settings rather than global widget CSS overrides. The switcher
 can also be run directly:
@@ -264,13 +271,12 @@ generated monolith:
 | Thunar | `gtk-3.0/gtk.css` imports `thunar.css` | `thunar-colors.css` |
 | Quickshell | `quickshell.json` copied over `theme.json` | `theme.json` |
 | Hyprland borders | `hyprland.lua` loaded by `hypr/hyprland.lua` | not recolored |
-| Neovim (NvChad) | `nvim.lua` names a base46 theme, `base46.lua` for custom ones | not recolored |
 | Doom Emacs | `doom.el` sets `doom-theme`, `doom-palette.el` for custom ones | not recolored |
 | Helix, btop | `helix.toml`, `btop.theme` linked as the `dotfiles` theme | not recolored |
 | Vicinae | `vicinae.toml` installed as its `dotfiles` theme | `vicinae.toml` from the wallpaper palette |
 
 The newer app files come from each profile's `colors.toml` (Omarchy's palette
-format). Its `[apps]` table names a matching built-in theme, such as NvChad's
+format). Its `[apps]` table names a matching built-in theme, such as Helix's
 `gruvbox` or Doom's `doom-tokyo-night`; apps without one get a theme generated
 from the palette. After editing a palette, regenerate and re-apply:
 
@@ -280,8 +286,11 @@ from the palette. After editing a palette, regenerate and re-apply:
 ~/.config/themes/apply.sh everforest
 ```
 
-The switcher reloads Hyprland, Helix, every running Neovim, and a running Emacs
-server. Thunar and btop pick the theme up the next time they open.
+The switcher reloads Hyprland, Helix, and a running Emacs server. Thunar and
+btop pick the theme up the next time they open.
+
+Neovim is not themed by the switcher; LazyVim keeps its own colorscheme (pick
+one with `<leader>uC`).
 
 Dunst reads `dunstrc.d/*.conf` in lexical order after the base `dunstrc` and
 lets the later file win, so `50-theme.conf` carries the profile and

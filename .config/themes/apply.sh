@@ -94,17 +94,6 @@ hyprctl reload >/dev/null 2>&1 || true
 # Helix re-reads its config and theme on SIGUSR1.
 pkill -USR1 -x helix 2>/dev/null || true
 
-# NvChad compiles its theme into a highlight cache that every Neovim loads at
-# startup. Rebuild it headlessly, then have running instances load it.
-if command -v nvim >/dev/null 2>&1; then
-    nvim --headless -c 'lua require("base46").load_all_highlights()' -c 'qa!' >/dev/null 2>&1 || true
-    reload_lua='(function() for _, f in ipairs(vim.fn.readdir(vim.g.base46_cache)) do dofile(vim.g.base46_cache .. f) end end)()'
-    for server in "${XDG_RUNTIME_DIR:-/tmp}"/nvim.*; do
-        [[ -S "$server" ]] || continue
-        timeout 2 nvim --server "$server" --remote-expr "luaeval('$reload_lua')" >/dev/null 2>&1 || true
-    done
-fi
-
 # Doom Emacs: reload the theme in a running Emacs server.
 if command -v emacsclient >/dev/null 2>&1 && timeout 2 emacsclient -a false -e t >/dev/null 2>&1; then
     timeout 5 emacsclient -e '(progn

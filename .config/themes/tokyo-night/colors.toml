@@ -21,7 +21,6 @@ blue = "#7aa2f7"
 magenta = "#bb9af7"
 
 [apps]
-nvchad = "tokyonight"
 doom = "doom-tokyo-night"
 helix = "tokyonight"
 btop = "tokyo-night"
