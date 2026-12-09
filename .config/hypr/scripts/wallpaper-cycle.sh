@@ -6,7 +6,8 @@ wallpaper_dir="$HOME/Pictures/Wallpapers"
 state_file="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles-wallpaper"
 
 mapfile -d '' wallpapers < <(find "$wallpaper_dir" -maxdepth 1 -type f \
-    \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) \
+    \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \
+    -o -iname '*.mp4' -o -iname '*.webm' -o -iname '*.mkv' -o -iname '*.mov' \) \
     -print0 | sort -z)
 
 ((${#wallpapers[@]} > 0)) || exit 1

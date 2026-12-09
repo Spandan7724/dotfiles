@@ -35,9 +35,24 @@ restore_theme_palette() {
 }
 trap restore_theme_palette EXIT
 
+# Video wallpapers play through mpvpaper. awww and Matugen get a still frame
+# from the video, so colours and the layer underneath still match it.
+video_wallpaper="$config_root/hypr/scripts/video-wallpaper.sh"
+still="$wallpaper"
+if "$video_wallpaper" is-video "$wallpaper"; then
+    if ! still="$("$video_wallpaper" poster "$wallpaper")"; then
+        printf 'Error: could not read a frame from %s\n' "$wallpaper" >&2
+        exit 1
+    fi
+    "$video_wallpaper" start "$wallpaper" || \
+        printf 'Warning: mpvpaper could not play %s\n' "$wallpaper" >&2
+else
+    "$video_wallpaper" stop
+fi
+
 if command -v awww >/dev/null 2>&1; then
     if awww query >/dev/null 2>&1; then
-        awww img "$wallpaper" -t random --transition-duration 1 || \
+        awww img "$still" -t random --transition-duration 1 || \
             printf 'Warning: awww could not set %s\n' "$wallpaper" >&2
     else
         printf 'Warning: awww-daemon is not running; colors will still be generated.\n' >&2
@@ -49,7 +64,7 @@ if ! command -v matugen >/dev/null 2>&1; then
     exit 0
 fi
 
-if ! matugen image "$wallpaper" -m "$mode"; then
+if ! matugen image "$still" -m "$mode"; then
     printf 'Warning: Matugen could not derive colors from %s\n' "$wallpaper" >&2
     exit 0
 fi
