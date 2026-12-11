@@ -783,16 +783,6 @@ PanelWindow {
                         border.width: 1
                         border.color: Theme.alpha(Theme.primary, 0.4)
                     }
-
-                    // Accent bar on the leading edge.
-                    Rectangle {
-                        x: 5
-                        anchors.verticalCenter: parent.verticalCenter
-                        width: 3
-                        height: parent.height - 20
-                        radius: 2
-                        color: Theme.primary
-                    }
                 }
 
                 transform: Translate { id: rowsShift }
