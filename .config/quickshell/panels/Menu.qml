@@ -549,7 +549,7 @@ PanelWindow {
         width: Math.min(wanted, parent.width - 40)
         height: layout.implicitHeight + 32
         radius: 18
-        color: Theme.card
+        color: Theme.alpha(Theme.background, 0.7)
         border.width: 1
         border.color: Theme.alpha(Theme.foreground, Theme.dark ? 0.09 : 0.12)
         opacity: root.shown ? 1 : 0
